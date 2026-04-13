@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CF Tracker | Arial Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">CF<span>ALPHABET</span></div>
+        <div class="header-right">
+            <div class="user-pill">
+                <input type="text" id="handle-input" placeholder="Enter CF Handle">
+                <button onclick="linkHandle()">Link User</button>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()">🌓 Toggle Mode</button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="side-section">
+                <label>Filter by Division</label>
+                <div id="div-filters" class="nav-menu">
+                    <button class="nav-item active" data-div="all" onclick="selectDiv('all')">All Problems & Contests</button>
+                    <button class="nav-item" data-div="div1" onclick="selectDiv('div1')">Division 1</button>
+                    <button class="nav-item" data-div="div12" onclick="selectDiv('div12')">Division 1 + Division 2</button>
+                    <button class="nav-item" data-div="div2" onclick="selectDiv('div2')">Division 2</button>
+                    <button class="nav-item" data-div="div3" onclick="selectDiv('div3')">Division 3</button>
+                    <button class="nav-item" data-div="div4" onclick="selectDiv('div4')">Division 4</button>
+                    <button class="nav-item" data-div="edu" onclick="selectDiv('edu')">Educational Rounds</button>
+                    <button class="nav-item" data-div="global" onclick="selectDiv('global')">Global & Special</button>
+                </div>
+            </div>
+
+            <div class="side-section">
+                <label>Alphabet Index</label>
+                <div class="letter-cloud" id="letter-grid"></div>
+            </div>
+        </aside>
+
+        <main class="viewport">
+            <div class="dashboard-header">
+                <div class="mode-selector">
+                    <button class="tab active" data-solve="all" onclick="setSolveFilter('all')">All</button>
+                    <button class="tab" data-solve="solved" onclick="setSolveFilter('solved')">Solved</button>
+                    <button class="tab" data-solve="unsolved" onclick="setSolveFilter('unsolved')">Unsolved</button>
+                </div>
+                <button class="sync-btn" onclick="forceRefresh()">Sync Data</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="card">
+                    <span class="card-label">Total Problems</span>
+                    <span class="card-val" id="stat-total">0</span>
+                </div>
+                <div class="card">
+                    <span class="card-label">Average Rating</span>
+                    <span class="card-val" id="stat-avg">0</span>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="problem-table">
+                    <thead>
+                        <tr>
+                            <th style="width: 100px;">Code</th>
+                            <th>Problem Name</th>
+                            <th style="width: 120px;">Rating</th>
+                        </tr>
+                    </thead>
+                    <tbody id="problem-body"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
